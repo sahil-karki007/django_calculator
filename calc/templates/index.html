@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Calculator</title>
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --bg: #f0f2f5;
+            --card-bg: rgba(255, 255, 255, 0.8);
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #a8c0ff, #3f2b96);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .calculator-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        h1 {
+            color: #2d3436;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #dfe6e9;
+            border-radius: 12px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #5b4bc4;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result-container {
+            margin-top: 2rem;
+            padding: 15px;
+            background: rgba(108, 92, 231, 0.1);
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .result-label {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #636e72;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .result-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d3436;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #636e72;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator-card">
+    <h1>CALCULATOR</h1>
+    
+    <form method="POST" class="input-group">
+        {% csrf_token %}
+        <input type="number" name="num1" step="any" placeholder="Enter first number" required>
+        
+        <select name="operation">
+            <option value="add">➕</option>
+            <option value="subtract">➖</option>
+            <option value="multiply">✖️</option>
+            <option value="divide">➗</option>
+        </select>
+
+        <input type="number" name="num2" step="any" placeholder="Enter second number" required>
+        
+        <button type="submit">RESULT</button>
+    </form>
+
+    {% if result is not None %}
+    <div class="result-container">
+        <span class="result-label">Result</span>
+        <div class="result-value">{{ result }}</div>
+    </div>
+    {% endif %}
+
+    
+</div>
+
+</body>
+</html>
